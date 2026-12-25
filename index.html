@@ -246,6 +246,9 @@ function openCat(id){
   $("#studyPanel").scrollIntoView({behavior:"smooth"});
 }
 function setMode(m){
+  $("#filterSel").classList.toggle("hidden",m!=="cards");
+  $("#searchBox").classList.toggle("hidden",m!=="cards");
+  $("#shuffleBtn").classList.toggle("hidden",m!=="cards");
   $("#cardArea").classList.toggle("hidden",m!=="cards");
   $("#quizArea").classList.toggle("hidden",m!=="quiz");
   $("#modeCards").classList.toggle("primary",m==="cards");
