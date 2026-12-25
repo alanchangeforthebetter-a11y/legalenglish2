@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法學英文練習場 Legal English Playground</title>
+<meta name="description" content="依輔仁大學法律學院常用法學英文字彙表分類的單字卡、艾賓浩斯複習與測驗網站。">
+<style>
+:root{--sand:#f3e5cf;--cream:#fff8ec;--ink:#2b1608;--orange:#8a2f0c;--accent:#f5c518;--accent2:#ff8a3d;--line:#2b1608;--muted:#7a5c3e;--good:#2a9d5c;--bad:#d64545}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.02em;font-size:20px}.logo span{background:var(--accent);border:2px solid var(--line);border-radius:999px;padding:2px 10px;box-shadow:3px 3px 0 var(--line)}
+.themes{display:flex;gap:8px;align-items:center;font-size:14px}
+.themes button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);box-shadow:2px 2px 0 var(--line)}
+.hero{position:relative;border:3px solid var(--line);border-radius:36px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);padding:48px 36px 40px;overflow:hidden;box-shadow:8px 8px 0 var(--line)}
+.hero h1{margin:0;font-size:clamp(44px,9vw,104px);line-height:.95;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.hero h1 .zh{display:block;font-size:clamp(30px,6vw,64px);letter-spacing:.08em}
+.hero p{max-width:640px;font-size:18px;line-height:1.7;font-weight:600}
+.arch{position:absolute;right:36px;bottom:-10px;width:170px;height:240px;border:3px solid var(--line);border-bottom:none;border-radius:90px 90px 0 0;background:repeating-linear-gradient(0deg,var(--cream) 0 18px,var(--accent) 18px 36px);opacity:.9}
+.ring{position:absolute;right:190px;top:34px;width:74px;height:74px;border:10px solid var(--cream);border-radius:50%;outline:3px solid var(--line)}
+.sticker{display:inline-block;background:var(--cream);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--line);margin-right:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.stat{background:var(--cream);border:3px solid var(--line);border-radius:22px;padding:16px;box-shadow:5px 5px 0 var(--line)}
+.stat b{font-size:32px;display:block}.stat span{color:var(--muted);font-weight:700}
+h2.section{font-size:clamp(28px,4vw,44px);margin:42px 0 6px;font-weight:900}
+.sub{color:var(--muted);line-height:1.7;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cat{text-align:left;background:var(--cream);border:3px solid var(--line);border-radius:26px;padding:20px;box-shadow:6px 6px 0 var(--line);transition:transform .15s}
+.cat:hover{transform:translate(-2px,-2px) rotate(-.4deg)}
+.cat .num{display:inline-flex;width:44px;height:44px;border-radius:50%;border:3px solid var(--line);align-items:center;justify-content:center;font-weight:900;font-size:19px;margin-bottom:12px}
+.cat h3{margin:0 0 4px;font-size:22px}.cat .en{color:var(--muted);font-size:14px;font-weight:700;min-height:20px}
+.cat .meta{margin-top:14px;font-size:14px;line-height:1.8}
+.bar{height:12px;border:2px solid var(--line);border-radius:999px;background:#fff;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--accent)}
+.panel{background:var(--cream);border:3px solid var(--line);border-radius:30px;padding:26px;box-shadow:8px 8px 0 var(--line);margin-top:26px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.btn{border:3px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:800;box-shadow:3px 3px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.primary{background:var(--accent)}.btn.dark{background:var(--ink);color:var(--cream)}.btn.on{background:var(--accent2);color:#fff}
+select,input[type=search]{border:3px solid var(--line);border-radius:999px;padding:9px 14px;background:#fff;font:inherit;font-weight:700}
+input[type=search]{min-width:220px}
+.cardscene{perspective:1200px;margin:18px auto;max-width:760px}
+.flash{position:relative;min-height:380px;transform-style:preserve-3d;transition:transform .55s;cursor:pointer}
+.flash.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--line);border-radius:32px;padding:30px;display:flex;flex-direction:column;box-shadow:8px 8px 0 var(--line);overflow:auto}
+.face.front{background:linear-gradient(160deg,#fff 0%,var(--accent) 140%);align-items:center;justify-content:center;text-align:center}
+.face.back{background:#fff;transform:rotateY(180deg)}
+.face .tag{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--orange)}
+.term{font-size:clamp(34px,6vw,58px);font-weight:900;line-height:1.15;margin:14px 0;word-break:break-word}
+.hint{color:var(--muted);font-weight:700}
+.speak{border:3px solid var(--line);background:var(--cream);border-radius:999px;padding:8px 16px;font-weight:900;box-shadow:3px 3px 0 var(--line)}
+.back h3{font-size:30px;margin:8px 0}.example{font-size:20px;line-height:1.6;background:var(--sand);border:2px dashed var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.example .zh{display:block;margin-top:8px;color:var(--muted);font-size:17px}
+.note{background:#fff3cd;border:2px solid var(--line);border-radius:16px;padding:12px 16px;line-height:1.7;font-weight:600}
+.grade{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.grade button{border:3px solid var(--line);border-radius:20px;padding:14px 22px;font-weight:900;font-size:17px;box-shadow:4px 4px 0 var(--line);background:#fff}
+.grade .again{background:#ffd6d6}.grade .hard{background:#ffe9b8}.grade .good{background:#c9f2d8}
+.grade small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.progressline{text-align:center;font-weight:800;color:var(--muted)}
+.q{border:3px solid var(--line);border-radius:24px;padding:20px;margin:16px 0;background:#fff}
+.q p{font-size:18px;line-height:1.65;margin:0 0 14px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--cream);border-radius:16px;padding:12px 16px;margin:8px 0;font-weight:700;line-height:1.5}
+.opt.sel{background:var(--accent)}.opt.right{background:#c9f2d8}.opt.wrong{background:#ffd6d6}
+.score{font-size:clamp(40px,7vw,72px);font-weight:900;text-align:center}
+.curve{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:16px}
+.curve div{background:#fff;border:3px solid var(--line);border-radius:20px;padding:14px;text-align:center;font-weight:800;box-shadow:4px 4px 0 var(--line)}
+.curve b{display:block;font-size:22px}
+footer{margin-top:60px;color:var(--muted);line-height:1.8;font-size:14px}
+.hidden{display:none!important}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.arch{display:none}.ring{right:20px}.hero{padding:34px 22px}.face{padding:22px}.flash{min-height:420px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="logo"><span>LEGAL</span> 法學英文練習場</div>
+  <div class="themes">主題色
+    <button data-theme="#f5c518,#ff8a3d" style="background:#f5c518" aria-label="黃色主題"></button>
+    <button data-theme="#4ea8de,#4361ee" style="background:#4ea8de" aria-label="藍色主題"></button>
+    <button data-theme="#7fb069,#2a9d8f" style="background:#7fb069" aria-label="綠色主題"></button>
+    <button data-theme="#e9c46a,#e76f51" style="background:#e9c46a" aria-label="沙色主題"></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="ring"></div><div class="arch"></div>
+  <span class="sticker">Play with words</span><span class="sticker">11 個法學領域</span>
+  <h1>Legal<span class="zh">法學英文</span>English</h1>
+  <p>像組裝積木一樣，一塊一塊把法學單字搭起來。翻卡、聽發音、依艾賓浩斯記憶曲線複習不熟的卡，最後用每科測驗驗收分數。</p>
+  <button class="btn dark" onclick="document.getElementById('cats').scrollIntoView()">開始選領域 ↓</button>
+  <button class="btn" id="dueBtn">今日待複習</button>
+</section>
+
+<section class="stats" id="stats"></section>
+
+<h2 class="section" id="cats">選一個法學領域</h2>
+<p class="sub">分類依《輔仁大學法律學院常用法學英文字彙表》（2014 年修訂二版）原有科目。點進去先學單字卡，再做該科測驗。</p>
+<div class="grid" id="catGrid"></div>
+
+<section class="panel hidden" id="studyPanel">
+  <h2 class="section" style="margin-top:0" id="studyTitle"></h2>
+  <p class="sub" id="studySub"></p>
+  <div class="controls">
+    <button class="btn primary" id="modeCards">單字卡</button>
+    <button class="btn" id="modeQuiz">測驗</button>
+    <select id="filterSel" aria-label="篩選">
+      <option value="queue">複習佇列（到期優先）</option>
+      <option value="all">全部單字</option>
+      <option value="due">只看到期</option>
+      <option value="weak">只看不熟</option>
+      <option value="new">只看未學</option>
+    </select>
+    <input type="search" id="searchBox" placeholder="搜尋英文或中文…">
+    <button class="btn" id="shuffleBtn">隨機洗牌</button>
+  </div>
+
+  <div id="cardArea">
+    <p class="progressline" id="cardProgress"></p>
+    <div class="cardscene"><div class="flash" id="flash"></div></div>
+    <div class="grade" id="gradeArea">
+      <button class="again" data-grade="again">不熟<small>10 分鐘後再出現</small></button>
+      <button class="hard" data-grade="hard">有點印象<small>明天再複習</small></button>
+      <button class="good" data-grade="good">熟悉<small>拉長間隔</small></button>
+    </div>
+    <div class="controls" style="justify-content:center">
+      <button class="btn" id="prevBtn">← 上一張</button>
+      <button class="btn" id="flipBtn">翻面</button>
+      <button class="btn" id="nextBtn">下一張 →</button>
+    </div>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="controls">
+      <label>題數 <select id="quizCount"><option>10</option><option>20</option><option value="all">全部</option></select></label>
+      <button class="btn primary" id="startQuiz">開始測驗</button>
+      <span class="hint" id="quizMeta"></span>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</section>
+
+<h2 class="section">艾賓浩斯記憶曲線怎麼排？</h2>
+<p class="sub">遺忘最快發生在剛學完的頭幾天，所以複習要先密後疏。每張卡依你的自評移動階段；按「不熟」會重置回 10 分鐘後再出現，按「熟悉」就往下一格拉長間隔。進度存在你的瀏覽器（localStorage），換裝置不會同步。</p>
+<div class="curve">
+  <div><b>10 分鐘</b>不熟重置</div><div><b>1 天</b>第 1 次熟悉</div><div><b>2 天</b>第 2 次</div>
+  <div><b>4 天</b>第 3 次</div><div><b>7 天</b>第 4 次</div><div><b>15 天</b>第 5 次</div><div><b>30 天</b>第 6 次</div><div><b>60 天</b>長期記憶</div>
+</div>
+
+<footer>
+  資料來源：《輔仁大學法律學院常用法學英文字彙表》2014 年 3 月修訂二版（使用者提供檔案）。測驗題目取自原檔各科習題；保險法、海商法、憲法原檔無習題，改由本站依該科單字產生並於題目下標明。克漏字題的選項由本站依該科單字產生。例句為本站依單字與領域撰寫的第一版情境句。發音使用瀏覽器內建語音（Web Speech API），音質依裝置而異。
+</footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const D=window.LEGAL_DATA;
+const $=s=>document.querySelector(s);
+const KEY="legalEnglishProgressV1";
+let store=JSON.parse(localStorage.getItem(KEY)||'{"cards":{},"best":{}}');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(store));
+const INTERVALS_DAYS=[1,2,4,7,15,30,60];
+let curCat=null, queue=[], pos=0, flipped=false, quiz=[], quizAns={};
+const catById=id=>D.categories.find(c=>c.id===id);
+const wordsOf=id=>D.words.filter(w=>w.cat===id);
+const stateOf=w=>store.cards[w.id]||{stage:-1,due:0,seen:0};
+const isDue=w=>{const s=stateOf(w);return s.seen>0&&s.due<=Date.now()};
+const isWeak=w=>{const s=stateOf(w);return s.seen>0&&s.stage<=1};
+const isMastered=w=>stateOf(w).stage>=4;
+function speak(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u);}catch(e){alert("這個瀏覽器不支援語音播放");}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function renderStats(){
+  const due=D.words.filter(isDue).length, mastered=D.words.filter(isMastered).length;
+  const bests=Object.values(store.best); const avg=bests.length?Math.round(bests.reduce((a,b)=>a+b,0)/bests.length):"—";
+  $("#stats").innerHTML=[
+    [D.words.length,"總單字"],[due,"今日到期複習"],[mastered,"已熟悉（階段≥4）"],[avg==="—"?"—":avg+" 分","測驗最佳平均"]
+  ].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  $("#dueBtn").textContent=`今日待複習（${due}）`;
+}
+function renderCats(){
+  $("#catGrid").innerHTML=D.categories.map((c,i)=>{
+    const ws=wordsOf(c.id), learned=ws.filter(w=>stateOf(w).seen>0).length, due=ws.filter(isDue).length;
+    const pct=Math.round(learned/ws.length*100), best=store.best[c.id];
+    return `<button class="cat" data-cat="${c.id}">
+      <span class="num" style="background:${c.color}">${i+1}</span>
+      <h3>${c.zh}</h3><div class="en">${c.en}</div>
+      <div class="meta">${c.wordCount} 個單字 · ${c.quizCount} 題測驗<br>已學 ${learned}（${pct}%）${due?` · 到期 ${due}`:""}${best!==undefined?` · 測驗最佳 ${best} 分`:""}
+      <div class="bar"><i style="width:${pct}%;background:${c.color}"></i></div></div></button>`;
+  }).join("");
+  document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>openCat(b.dataset.cat));
+}
+function buildQueue(){
+  let ws=wordsOf(curCat); const f=$("#filterSel").value, q=$("#searchBox").value.trim().toLowerCase();
+  if(q) ws=ws.filter(w=>w.en.toLowerCase().includes(q)||w.zh.includes(q));
+  if(f==="due") ws=ws.filter(isDue);
+  else if(f==="weak") ws=ws.filter(isWeak);
+  else if(f==="new") ws=ws.filter(w=>stateOf(w).seen===0);
+  else if(f==="queue") ws=[...ws].sort((a,b)=>{
+    const rank=w=>isDue(w)?0:(stateOf(w).seen===0?1:2);
+    return rank(a)-rank(b)||stateOf(a).due-stateOf(b).due;
+  });
+  queue=ws; pos=0; flipped=false; renderCard();
+}
+function renderCard(){
+  const f=$("#flash");
+  if(!queue.length){f.innerHTML=`<div class="face front"><div class="term">🎉 沒有符合的卡片</div><p class="hint">換個篩選，或先去做測驗吧。</p></div>`;$("#cardProgress").textContent="";return;}
+  pos=((pos%queue.length)+queue.length)%queue.length;
+  const w=queue[pos], c=catById(curCat), s=stateOf(w);
+  const stageTxt=s.seen===0?"未學":(isDue(w)?"到期複習":`階段 ${s.stage+1} · 下次 ${new Date(s.due).toLocaleDateString()}`);
+  $("#cardProgress").textContent=`第 ${pos+1} / ${queue.length} 張 · ${stageTxt}`;
+  f.className="flash"+(flipped?" flipped":"");
+  f.innerHTML=`
+   <div class="face front">
+     <div class="tag">${c.zh} · ${c.en}</div>
+     <div class="term">${esc(w.en)}</div>
+     <button class="speak" data-say="${esc(w.term)}">🔊 單字發音</button>
+     <p class="hint">點卡片翻面看中文、例句與易混淆說明</p>
+   </div>
+   <div class="face back">
+     <div class="tag">${esc(w.en)}</div>
+     <h3>${esc(w.zh)} <button class="speak" data-say="${esc(w.term)}">🔊</button></h3>
+     <div class="example">${esc(w.example)} <button class="speak" data-say="${esc(w.example)}">🔊 例句發音</button>
+       <span class="zh">${esc(w.exampleZh)}</span></div>
+     ${w.note?`<div class="note">⚠️ ${esc(w.note)}</div>`:`<div class="note">這個字沒有特別標記的易混淆對象，記住例句情境就好。</div>`}
+     <p class="hint">自評：不熟 → 10 分鐘後；有點印象 → 明天；熟悉 → 依曲線拉長間隔。</p>
+   </div>`;
+  f.querySelectorAll("[data-say]").forEach(b=>b.onclick=e=>{e.stopPropagation();speak(b.dataset.say);});
+}
+function grade(g){
+  if(!queue.length)return; const w=queue[pos]; const s=stateOf(w); const now=Date.now();
+  if(g==="again"){s.stage=0;s.due=now+10*60*1000;}
+  else if(g==="hard"){s.stage=Math.max(0,Math.min(s.stage,1));s.due=now+24*3600*1000;}
+  else{s.stage=Math.min(s.stage+1,INTERVALS_DAYS.length-1);if(s.stage<0)s.stage=0;s.due=now+INTERVALS_DAYS[s.stage]*24*3600*1000;}
+  s.seen=(s.seen||0)+1; store.cards[w.id]=s; save();
+  flipped=false; pos++; if(pos>=queue.length){buildQueue();}else renderCard();
+  renderStats(); renderCats();
+}
+function openCat(id){
+  curCat=id; const c=catById(id);
+  $("#studyPanel").classList.remove("hidden");
+  $("#studyTitle").textContent=c.zh; $("#studySub").textContent=`${c.en} · ${c.wordCount} 個單字 · ${c.quizCount} 題測驗題庫`;
+  $("#quizMeta").textContent=store.best[id]!==undefined?`最佳成績 ${store.best[id]} 分`:"尚未測驗";
+  $("#quizBody").innerHTML=""; setMode("cards"); buildQueue();
+  $("#studyPanel").scrollIntoView({behavior:"smooth"});
+}
+function setMode(m){
+  $("#cardArea").classList.toggle("hidden",m!=="cards");
+  $("#quizArea").classList.toggle("hidden",m!=="quiz");
+  $("#modeCards").classList.toggle("primary",m==="cards");
+  $("#modeQuiz").classList.toggle("primary",m==="quiz");
+}
+function startQuiz(){
+  const pool=[...D.quizzes[curCat]]; const n=$("#quizCount").value;
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  quiz=n==="all"?pool:pool.slice(0,Math.min(+n,pool.length)); quizAns={};
+  $("#quizBody").innerHTML=quiz.map((q,i)=>`<div class="q" id="q${i}">
+    <p>${i+1}. ${esc(q.q)}</p>
+    ${q.options.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${"ABCD"[j]}. ${esc(o)}</button>`).join("")}
+    <small class="hint">${esc(q.source||"")}</small></div>`).join("")
+    +`<button class="btn dark" id="submitQuiz" style="font-size:18px;padding:14px 28px">交卷看分數</button><div id="quizResult"></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    quizAns[b.dataset.q]=+b.dataset.o;
+    b.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));
+  });
+  $("#submitQuiz").onclick=submitQuiz;
+}
+function submitQuiz(){
+  let correct=0;
+  quiz.forEach((q,i)=>{
+    const chosen=quizAns[i]; if(chosen===q.answer)correct++;
+    document.querySelectorAll(`#q${i} .opt`).forEach((b,j)=>{
+      b.classList.remove("sel");
+      if(j===q.answer)b.classList.add("right");
+      else if(j===chosen)b.classList.add("wrong");
+      b.disabled=true;
+    });
+  });
+  const score=Math.round(correct/quiz.length*100);
+  if(store.best[curCat]===undefined||score>store.best[curCat])store.best[curCat]=score;
+  save(); renderStats(); renderCats();
+  $("#quizMeta").textContent=`最佳成績 ${store.best[curCat]} 分`;
+  $("#quizResult").innerHTML=`<div class="score">${score} 分</div>
+    <p style="text-align:center;font-weight:800">答對 ${correct} / ${quiz.length} 題。${score>=90?"太強了，這科可以往下一科走！":score>=70?"不錯，把錯題對應的單字卡再翻一次。":"先回去把不熟的卡片複習一輪，再來挑戰。"}</p>
+    <div style="text-align:center"><button class="btn primary" onclick="startQuiz()">再測一次</button>
+    <button class="btn" onclick="setMode('cards')">回單字卡複習</button></div>`;
+  $("#quizResult").scrollIntoView({behavior:"smooth"});
+}
+$("#flash").onclick=()=>{flipped=!flipped;renderCard();};
+$("#flipBtn").onclick=()=>{flipped=!flipped;renderCard();};
+$("#nextBtn").onclick=()=>{pos++;flipped=false;renderCard();};
+$("#prevBtn").onclick=()=>{pos--;flipped=false;renderCard();};
+document.querySelectorAll("[data-grade]").forEach(b=>b.onclick=()=>grade(b.dataset.grade));
+$("#filterSel").onchange=buildQueue; $("#searchBox").oninput=buildQueue;
+$("#shuffleBtn").onclick=()=>{for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}pos=0;flipped=false;renderCard();};
+$("#modeCards").onclick=()=>setMode("cards"); $("#modeQuiz").onclick=()=>setMode("quiz");
+$("#startQuiz").onclick=startQuiz;
+$("#dueBtn").onclick=()=>{
+  const dueCat=D.categories.find(c=>wordsOf(c.id).some(isDue));
+  if(dueCat){openCat(dueCat.id);$("#filterSel").value="due";buildQueue();}
+  else alert("目前沒有到期的卡片，先選一個領域開始學吧！");
+};
+document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{
+  const [a,a2]=b.dataset.theme.split(",");
+  document.documentElement.style.setProperty("--accent",a);
+  document.documentElement.style.setProperty("--accent2",a2);
+});
+document.addEventListener("keydown",e=>{
+  if($("#studyPanel").classList.contains("hidden"))return;
+  if(e.key===" "&&!$("#cardArea").classList.contains("hidden")){e.preventDefault();flipped=!flipped;renderCard();}
+  if(e.key==="ArrowRight"){pos++;flipped=false;renderCard();}
+  if(e.key==="ArrowLeft"){pos--;flipped=false;renderCard();}
+});
+renderStats(); renderCats();
+</script>
+</body>
+</html>
